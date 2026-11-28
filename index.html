@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEKTR DETEKTIV — Telefonda Muammo Aniqlagich</title>
+    <style>
+        :root {
+            --primary: #f59e0b;
+            --primary-dark: #d97706;
+            --dark: #0f172a;
+            --dark-soft: #1e293b;
+            --light: #f8fafc;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --danger-bg: #fef2f2;
+            --danger-border: #ef4444;
+            --danger-text: #991b1b;
+            --ok-bg: #f0fdf4;
+            --ok-border: #22c55e;
+            --ok-text: #166534;
+            --warn-bg: #fffbeb;
+            --warn-border: #f59e0b;
+            --warn-text: #92400e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .emergency-pill {
+            background: #dc2626;
+            color: white !important;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700 !important;
+            font-size: 0.88rem;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.95)),
+                        url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&w=1200&q=80') center/cover;
+            color: white;
+            text-align: center;
+            padding: 72px 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.35rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            max-width: 640px;
+            margin: 0 auto 1.6rem;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 12px 22px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 8px;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--dark);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .section {
+            padding: 50px 5%;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.85rem;
+            margin-bottom: 1.6rem;
+            color: var(--dark);
+        }
+
+        /* Diagnostika bo'limi va kirish oynasi */
+        #diagnostika {
+            display: none;
+            padding: 45px 5% 60px;
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .entry-gate {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            color: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+        }
+
+        .entry-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--primary);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .entry-gate h2 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .entry-gate p.sub {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            margin-bottom: 22px;
+        }
+
+        .env-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .env-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            padding: 14px;
+            cursor: pointer;
+            text-align: left;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .env-card:hover, .env-card.active {
+            border-color: var(--primary);
+            background: rgba(245, 158, 11, 0.14);
+        }
+
+        .env-card strong {
+            display: block;
+            font-size: 0.98rem;
+            margin-bottom: 2px;
+        }
+
+        .env-card span {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .checklist-box {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            padding: 16px 18px;
+            margin-bottom: 24px;
+            font-size: 0.92rem;
+            color: #e2e8f0;
+        }
+
+        .checklist-box ul {
+            margin-left: 18px;
+            margin-top: 6px;
+        }
+
+        .checklist-box li {
+            margin-bottom: 5px;
+        }
+
+        .entry-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Savollar kartasi */
+        #scannerWorkspace {
+            display: none;
+        }
+
+        .diag-card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .env-pill {
+            display: inline-block;
+            background: #f1f5f9;
+            color: var(--dark);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .progress-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 7px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 22px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 33%;
+            transition: width 0.3s ease;
+        }
+
+        .question-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .option-btn {
+            text-align: left;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            padding: 15px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.96rem;
+            color: var(--dark);
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #fffbeb;
+        }
+
+        .option-btn strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .option-btn span {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        /* Natija bloki */
+        .result-box {
+            border-radius: 12px;
+            padding: 22px;
+            border-left: 6px solid var(--primary);
+            background: var(--warn-bg);
+            color: var(--warn-text);
+        }
+
+        .result-danger {
+            background: var(--danger-bg);
+            border-left-color: var(--danger-border);
+            color: var(--danger-text);
+        }
+
+        .result-ok {
+            background: var(--ok-bg);
+            border-left-color: var(--ok-border);
+            color: var(--ok-text);
+        }
+
+        .result-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .steps-list {
+            margin: 14px 0 18px 20px;
+        }
+
+        .steps-list li {
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .diag-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Tezkor qo'llanma */
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .guide-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .guide-item h3 {
+            font-size: 1.08rem;
+            margin-bottom: 6px;
+        }
+
+        footer {
+            background-color: #020617;
+            color: #94a3b8;
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.85rem; }
+            .diag-card, .entry-gate { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="closeScanner()">⚡ ELEKTR DETEKTIV</div>
+        <nav>
+            <a href="javascript:void(0)" onclick="openEntryGate()">Tekshiruvni boshlash</a>
+            <a href="#qoidalar">Xavfsizlik</a>
+            <a href="tel:+998771453649" class="emergency-pill">📞 +998 77 145 36 49</a>
+        </nav>
+    </header>
+
+    <div id="landingView">
+        <section class="hero">
+            <h1><span>ELEKTR DETEKTIV</span> — telefonda muammo aniqlagich</h1>
+            <p>Usta chaqirishdan oldin elektr tarmog'i yoki jihozda nima bo'lganini tekshirib ko'ring. Kirib obyekt turini tanlang va bosqichma-bosqich tashxis oling.</p>
+            <button type="button" class="btn" onclick="openEntryGate()">Tekshiruvni Boshlash →</button>
+        </section>
+
+        <section id="qoidalar" class="section">
+            <h2 class="section-title">ELEKTR DETEKTIV Xavfsizlik Eslatmasi</h2>
+            <div class="guide-grid">
+                <div class="guide-item">
+                    <h3>🔥 Kuygan hid yoki tutun</h3>
+                    <p>Darhol shitdagi asosiy avtomatni o'chiring. Sim izolyatsiyasi eriyotgan yoki kontakt qiziyotgan bo'lishi mumkin.</p>
+                </div>
+                <div class="guide-item">
+                    <h3>💧 Namlik va suv</h3>
+                    <p>Ho'l qo'l bilan avtomat, stabilizator yoki rozetkaga tegmang. Avval suv manbasini to'xtating.</p>
+                </div>
+                <div class="guide-item">
+                    <h3>🔧 Uyda nima qilish mumkin?</h3>
+                    <p>Faqat avtomatni ko'tarish, ortiqcha qurilmalarni rozetkadan sug'urish va lampochkani almashtirish xavfsiz.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 1-KIRISH JOYI: Obyekt tanlash va tekshiruvga kirish -->
+    <div id="diagnostika">
+        <div id="entryGate" class="entry-gate">
+            <span class="entry-badge">🔍 ELEKTR DETEKTIV • KIRISH BOSQICHI</span>
+            <h2>Qayerdagi elektr muammosini tekshiramiz?</h2>
+            <p class="sub">Tekshiruvni boshlashdan oldin obyekt turini tanlang — shunga qarab aniqroq yo'naltiramiz.</p>
+
+            <div class="env-grid">
+                <button type="button" class="env-card active" data-env="Kvartira / Uy" onclick="selectEnv(this)">
+                    <strong>🏠 Kvartira / Uy</strong>
+                    <span>Xona, oshxona, shit yoki rozetka</span>
+                </button>
+                <button type="button" class="env-card" data-env="Hovli / Tomorqa" onclick="selectEnv(this)">
+                    <strong>🏡 Hovli / Tomorqa</strong>
+                    <span>Nasos, tashqi sim, yoritish yoki shit</span>
+                </button>
+                <button type="button" class="env-card" data-env="Ofis / Do'kon" onclick="selectEnv(this)">
+                    <strong>🏢 Ofis / Do'kon</strong>
+                    <span>Konditsioner, kompyuter, yoritish</span>
+                </button>
+            </div>
+
+            <div class="checklist-box">
+                <strong>Tekshiruvga kirishdan oldin yodda tuting:</strong>
+                <ul>
+                    <li>Agar tutun, kuchli kuygan hid yoki ochiq uchqun ko'rsangiz — avval avtomatni o'chiring.</li>
+                    <li>Bu vosita telefon orqali tezkor tashxis qo'yadi; murakkab holatlarda ustaga murojaat qiling.</li>
+                </ul>
+            </div>
+
+            <div class="entry-actions">
+                <button type="button" class="btn" onclick="startQuestions()">⚡ Savollarga O'tish</button>
+                <button type="button" class="btn btn-outline" onclick="closeScanner()">← Bosh sahifaga qaytish</button>
+            </div>
+        </div>
+
+        <!-- 2-KIRISH JOYI: Savollar va tashxis oynasi -->
+        <div id="scannerWorkspace">
+            <div class="diag-card">
+                <div class="env-pill" id="selectedEnvBadge">Obyekt: Kvartira / Uy</div>
+                <div class="progress-wrap">
+                    <span id="stepLabel">1-qadam: Asosiy alomat</span>
+                    <span id="stepPercent">33%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div id="questionArea"></div>
+
+                <div class="diag-footer">
+                    <button type="button" class="btn btn-outline" id="backBtn" onclick="goBack()">← Orqaga</button>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-outline" onclick="openEntryGate()">🏠 Obyektni o'zgartirish</button>
+                        <button type="button" class="btn btn-outline" onclick="resetDiag()">↺ Qayta boshlash</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>⚡ ELEKTR DETEKTIV</strong> — Tezkor elektr diagnostika yordamchisi</p>
+        <p>Mutaxassis maslahati kerak bo'lsa: <a href="tel:+998771453649">+998 77 145 36 49</a></p>
+        <p style="margin-top: 8px; font-size: 0.85rem;">&copy; 2026 ELEKTR DETEKTIV</p>
+    </footer>
+
+    <script>
+        const state = {
+            env: 'Kvartira / Uy',
+            history: [],
+            symptom: null,
+            detail: null
+        };
+
+        const symptoms = [
+            {
+                id: 'breaker_trips',
+                title: '⚡ Avtomat (predoxranitel) tushib ketyapti',
+                desc: 'Chiroq o\'chadi yoki avtomat pastga tushib qoladi'
+            },
+            {
+                id: 'outlet_dead',
+                title: '🔌 Rozetka ishlamayapti',
+                desc: 'Zaryadlash yoki qurilma ulaganda kuchlanish yo\'q'
+            },
+            {
+                id: 'light_issue',
+                title: '💡 Chiroq yonmayapti yoki miltillayapti',
+                desc: 'Lyustra, spot yoki xona yoritishida nosozlik'
+            },
+            {
+                id: 'voltage_stabilizer',
+                title: '📉 Kuchlanish tushgan yoki stabilizator o\'chyapti',
+                desc: 'Past/baland kuchlanish, rele ovozi yoki o\'chib-yonish'
+            },
+            {
+                id: 'electric_shock',
+                title: '⚠️ Jihoz korpusida tok urishi sezilyapti',
+                desc: 'Kir yuvish mashinasi, suv isitkich yoki muzlatkichda'
+            },
+            {
+                id: 'spark_smell',
+                title: '🔥 Uchqun, qizish yoki kuygan hid bor',
+                desc: 'Rozetka, viklyuchatel yoki shit atrofida xavfli belgi'
+            }
+        ];
+
+        const followUps = {
+            breaker_trips: {
+                question: 'Avtomat qaysi holatda tushyapti?',
+                options: [
+                    {
+                        id: 'overload',
+                        title: 'Dazmol, choynak, isitkich yoki konditsioner yoqilganda',
+                        desc: 'Bir vaqtda ko\'p quvvatli jihoz ishlayapti'
+                    },
+                    {
+                        id: 'instant',
+                        title: 'Darhol, hech narsa yuklamasdan yoki bitta jihozni tiqqanda',
+                        desc: 'Kabel yoki qurilmada qisqa tutashuv bo\'lishi mumkin'
+                    },
+                    {
+                        id: 'random',
+                        title: 'O\'z-o\'zidan, vaqti-vaqti bilan',
+                        desc: 'Bo\'shashgan kontakt yoki eskirgan avtomat'
+                    }
+                ]
+            },
+            outlet_dead: {
+                question: 'Muammo qaysi ko\'lamda kuzatilyapti?',
+                options: [
+                    {
+                        id: 'single_outlet',
+                        title: 'Faqat bitta rozetka ishlamayapti',
+                        desc: 'Boshqa rozetkalarda tok bor'
+                    },
+                    {
+                        id: 'room_outlets',
+                        title: 'Bir xona yoki liniyadagi hamma rozetkalar o\'chgan',
+                        desc: 'Ketma-ket ulanish yoki guruh avtomati'
+                    },
+                    {
+                        id: 'loose_plug',
+                        title: 'Vilka rozetkada qimirlaydi yoki qiziydi',
+                        desc: 'Ichki qisqichlar kengaygan'
+                    }
+                ]
+            },
+            light_issue: {
+                question: 'Chiroqda aniq qanday holat ko\'rinyapti?',
+                options: [
+                    {
+                        id: 'flicker',
+                        title: 'Xira yonadi yoki tez-tez miltillaydi',
+                        desc: 'LED drayver, kontakt yoki kuchlanish tebranishi'
+                    },
+                    {
+                        id: 'one_lamp',
+                        title: 'Bitta chiroq o\'chgan, qolganlari ishlaydi',
+                        desc: 'Lampa yoki patron bilan bog\'liq'
+                    },
+                    {
+                        id: 'whole_area',
+                        title: 'Butun xona yoki uy chirog\'i o\'chgan',
+                        desc: 'Liniya avtomati yoki kirish kuchlanishi'
+                    }
+                ]
+            },
+            voltage_stabilizer: {
+                question: 'Stabilizator va kuchlanishda nima bo\'lyapti?',
+                options: [
+                    {
+                        id: 'low_high_cut',
+                        title: 'Stabilizator himoyaga tushib, chiqishni uzib qo\'yapti',
+                        desc: 'Kuchlanish juda past yoki juda baland'
+                    },
+                    {
+                        id: 'constant_clicking',
+                        title: 'Rele tinimsiz "taq-tuq" qilyapti va chiroq o\'zgaradi',
+                        desc: 'Tarmoq kuchlanishi keskin o\'ynayapti'
+                    },
+                    {
+                        id: 'stab_overheat',
+                        title: 'Stabilizator qiziyapti yoki kuygan hid chiqyapti',
+                        desc: 'Quvvat yetishmasligi yoki ichki nosozlik'
+                    }
+                ]
+            },
+            electric_shock: {
+                question: 'Qaysi jihozga tegilganda tok urishi sezilyapti?',
+                options: [
+                    {
+                        id: 'water_appliance',
+                        title: 'Kir yuvish mashinasi, suv isitkich (ariston) yoki kran/dush',
+                        desc: 'Ten (TEN) yoki nam muhit bilan bog\'liq eng xavfli holat'
+                    },
+                    {
+                        id: 'fridge_microwave',
+                        title: 'Muzlatkich, mikroto\'lqinli pech yoki kompyuter korpusi',
+                        desc: 'Yerga ulash (zazemleniya) yo\'qligi yoki filtr sizishi'
+                    }
+                ]
+            },
+            spark_smell: {
+                question: 'Xavfli belgi qayerda sezilyapti?',
+                options: [
+                    {
+                        id: 'wall_point',
+                        title: 'Rozetka yoki viklyuchatel ichida / devor yonida',
+                        desc: 'Kontakt yomonlashgan yoki sim qiziyapti'
+                    },
+                    {
+                        id: 'panel_box',
+                        title: 'Elektr shiti (avtomatlar qutisi) ichida',
+                        desc: 'Shina, nol simi yoki avtomat qizishi'
+                    }
+                ]
+            }
+        };
+
+        const diagnoses = {
+            'breaker_trips:overload': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Tarmoqqa haddan tashqari yuklama',
+                summary: 'Bir vaqtda quvvati yuqori jihozlar (isitkich, choynak, kir yuvish mashinasi, dazmol) bitta liniyaga ulangan.',
+                steps: [
+                    'Og\'ir jihozlardan kamida bittasini rozetkadan chiqaring.',
+                    'Avtomat sovigach (1-2 daqiqa) uni yuqoriga ko\'taring.',
+                    'Kelajakda isitkich va oshxona jihozlarini alohida liniyalarga bo\'lib ulang.'
+                ]
+            },
+            'breaker_trips:instant': {
+                level: 'danger',
+                title: 'Ehtimoliy sabab: Qisqa tutashuv yoki shikastlangan kabel / jihoz',
+                summary: 'Avtomat darhol tushishi zanjirda katta tok oqimi paydo bo\'layotganini bildiradi.',
+                steps: [
+                    'Avtomatni majburlab qayta-qayta ko\'tarmang.',
+                    'Oxirgi ulangan qurilma (udlinitel, choynak, lampa) simi yoki vilkasini tekshiring.',
+                    'Qurilma o\'chirilganda ham avtomat tushaversa, devor ichidagi sim yoki avtomatni usta tekshirishi shart.'
+                ]
+            },
+            'breaker_trips:random': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Bo\'shashgan sim kontakti yoki eskirgan avtomat',
+                summary: 'Vaqt o\'tishi bilan avtomat ichidagi prujina kuchsizlanadi yoki sim qisqichi bo\'shashadi.',
+                steps: [
+                    'Shit qopqog\'ini ochmasdan qaysi avtomat tushayotganini aniqlang.',
+                    'Usta yordamida avtomatni almashtirish va kontaktlarni mahkamlash tavsiya etiladi.'
+                ]
+            },
+            'outlet_dead:single_outlet': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Bitta rozetka ichida sim uzilgan yoki kontakt chiqqan',
+                summary: 'Boshqa rozetkalar ishlasa, asosiy liniya sog\'lom — muammo aynan shu nuqtada.',
+                steps: [
+                    'Rozetkaga ulangan jihozni boshqa sog\'lom rozetkada tekshirib, jihoz aybdor emasligiga ishonch hosil qiling.',
+                    'Shitdagi tegishli avtomatni o\'chirib, usta yordamida rozetka ichidagi sim birikmalarini tekshirtiring.'
+                ]
+            },
+            'outlet_dead:room_outlets': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Guruh avtomati tushgan yoki ketma-ket sim uzilgan',
+                summary: 'Bir nechta rozetka bitta sim tarmog\'iga ulangan bo\'ladi.',
+                steps: [
+                    'Elektr shitidagi barcha avtomatlar holatini ko\'ring — biri yarim yoki past holatda turgan bo\'lishi mumkin.',
+                    'Agar avtomatlar joyida bo\'lsa, birinchi ishlamayotgan rozetkada ulanish uzilgan bo\'lishi ehtimoli yuqori.'
+                ]
+            },
+            'outlet_dead:loose_plug': {
+                level: 'danger',
+                title: 'Ehtimoliy sabab: Rozetka ichki kontaktlari kengaygan (qizish xavfi)',
+                summary: 'Bo\'sh o\'tirgan vilka uchqun chiqarib, rozetka plastmassasini eritishi mumkin.',
+                steps: [
+                    'Bu rozetkaga quvvatli jihozlarni ulamang.',
+                    'Avtomatni o\'chirib, rozetkani yangisiga almashtiring.'
+                ]
+            },
+            'light_issue:flicker': {
+                level: 'ok',
+                title: 'Ehtimoliy sabab: LED lampa drayveri yoki kuchlanish tebranishi',
+                summary: 'Ko\'pincha arzon LED lampalar yoki viklyuchatel ichidagi indikator lampochka sabab miltillaydi.',
+                steps: [
+                    'Miltillayotgan lampani boshqa ishlayotgan chiroq o\'rniga qo\'yib ko\'ring.',
+                    'Viklyuchatelda yorug\'lik indikatori bo\'lsa, ayrim LED lampalar bilan mos kelmay miltillashi mumkin.'
+                ]
+            },
+            'light_issue:one_lamp': {
+                level: 'ok',
+                title: 'Ehtimoliy sabab: Lampa kuygan yoki patron markaziy kontakti bosmayapti',
+                summary: 'Boshqa chiroqlar ishlasa, tarmoqda umumiy uzilish yo\'q.',
+                steps: [
+                    'Chiroqni o\'chiring, lampani sovuting va boshqa sog\'lom lampa bilan sinab ko\'ring.',
+                    'Yangi lampa ham yonmasa, patron ichidagi kontakt yoki viklyuchatel tekshiriladi.'
+                ]
+            },
+            'light_issue:whole_area': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Yoritish liniyasi avtomati o\'chgan yoki fazada uzilish bor',
+                summary: 'Bir xona yoki butun yoritish zanjiri quvvatsiz qolgan.',
+                steps: [
+                    'Elektr shitidagi yoritish avtomatini tekshiring.',
+                    'Qo\'shnilarda ham chiroq o\'chgan bo\'lsa, ko\'cha yoki kirish liniyasida nosozlik bo\'lishi mumkin.'
+                ]
+            },
+            'voltage_stabilizer:low_high_cut': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Kirish kuchlanishi belgilangan chegaradan chiqib ketgan',
+                summary: 'Stabilizator qimmat jihozlarni himoya qilish uchun elektr uzatishni vaqtincha to\'xtatgan.',
+                steps: [
+                    'Stabilizator ekranida kirish kuchlanishi (V) necha ekanini ko\'ring (odatda 160V dan past yoki 250V dan yuqori bo\'lsa uzadi).',
+                    'Kuchlanish barqarorlashguncha konditsioner, isitkich va kir yuvish mashinasini vaqtincha o\'chirib turing.'
+                ]
+            },
+            'voltage_stabilizer:constant_clicking': {
+                level: 'warn',
+                title: 'Ehtimoliy sabab: Liniyada kuchlanish sakrashi yoki bo\'sh "nol" (N) kontakti',
+                summary: 'Relelarning tez-tez ishlashi tarmoqda kuchlanish o\'ynayotganini yoki sim ulanishi bo\'shligini bildiradi.',
+                steps: [
+                    'Kuchlanish keskin sakrasa, nozik elektronikani rozetkadan chiqarib oling.',
+                    'Uzoq vaqt davom etsa, kirish liniyasi va "nol" ulanishini elektr ustasi tekshirishi kerak.'
+                ]
+            },
+            'voltage_stabilizer:stab_overheat': {
+                level: 'danger',
+                title: 'XAVFLI HOLAT: Stabilizatorga ortiqcha yuk tushgan yoki ichki qism qiziyapti',
+                summary: 'Stabilizator quvvati ulangan jihozlarga yetmasa, o\'zi qizib ishdan chiqishi mumkin.',
+                steps: [
+                    'Stabilizatorni darhol o\'chiring va unga ulangan og\'ir jihozlarni kamaytiring.',
+                    'Kuygan hid yoki tutun chiqsa, elektr tarmog\'idan to\'liq uzib, ustaga ko\'rsating.'
+                ]
+            },
+            'electric_shock:water_appliance': {
+                level: 'danger',
+                title: 'O\'TA XAVFLI HOLAT: Suv / nam muhitdagi jihozdan tok o\'tyapti',
+                summary: 'Suv isitkich (TEN), kir yuvish mashinasi yoki suv quvurlarida tok sizishi hayot uchun xavfli.',
+                steps: [
+                    'Jihozga va suv kraniga qo\'l tegizmang — darhol tegishli avtomatni o\'chiring.',
+                    'Yerga ulash (zazemleniya) va UZO (RCD) qurilmasi bor-yo\'qligini mutaxassisga tekshirtiring.',
+                    'Nosozlik bartaraf etilmaguncha jihozdan foydalanmang.'
+                ]
+            },
+            'electric_shock:fridge_microwave': {
+                level: 'danger',
+                title: 'XAVFLI HOLAT: Korpusda tok sizishi yoki yerga ulash (zazemleniya) yo\'qligi',
+                summary: 'Ayrim jihozlarning tarmoq filtri yoki ichki izolyatsiyasi sabab korpusda yengil tok urishi seziladi.',
+                steps: [
+                    'Vilkani rozetkadan chiqarib, jihozni o\'chiring.',
+                    'Rozetkada yerga ulash simi borligini va jihozning elektr sizishini tekshirtiring.'
+                ]
+            },
+            'spark_smell:wall_point': {
+                level: 'danger',
+                title: 'XAVFLI HOLAT: Kontakt qizishi yoki sim izolyatsiyasining kuyishi',
+                summary: 'Kuygan hid va uchqun yong\'in xavfi borligini bildiradi.',
+                steps: [
+                    'Shu nuqta ulangan avtomatni (yoki asosiy avtomatni) darhol o\'chiring.',
+                    'Unga hech narsa ulamang va mutaxassis chaqiring.'
+                ]
+            },
+            'spark_smell:panel_box': {
+                level: 'danger',
+                title: 'XAVFLI HOLAT: Elektr shitida qizish yoki qisqa tutashuv belgilari',
+                summary: 'Shit ichidagi yuqori tok va bo\'sh simlar jiddiy shikastlanishga olib kelishi mumkin.',
+                steps: [
+                    'Xavfsiz bo\'lsa, asosiy kirish avtomatini o\'chiring.',
+                    'Shit ichiga qo\'l tiqmang — darhol ELEKTR DETEKTIV mutaxassisiga murojaat qiling.'
+                ]
+            }
+        };
+
+        function selectEnv(btn) {
+            document.querySelectorAll('.env-card').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            state.env = btn.getAttribute('data-env');
+        }
+
+        function openEntryGate() {
+            document.getElementById('landingView').style.display = 'none';
+            document.getElementById('diagnostika').style.display = 'block';
+            document.getElementById('entryGate').style.display = 'block';
+            document.getElementById('scannerWorkspace').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeScanner() {
+            document.getElementById('diagnostika').style.display = 'none';
+            document.getElementById('landingView').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startQuestions() {
+            state.history = [];
+            state.symptom = null;
+            state.detail = null;
+            document.getElementById('entryGate').style.display = 'none';
+            document.getElementById('scannerWorkspace').style.display = 'block';
+            document.getElementById('selectedEnvBadge').textContent = 'Obyekt: ' + state.env;
+            render();
+        }
+
+        function render() {
+            const area = document.getElementById('questionArea');
+            const backBtn = document.getElementById('backBtn');
+            const stepLabel = document.getElementById('stepLabel');
+            const stepPercent = document.getElementById('stepPercent');
+            const progressFill = document.getElementById('progressFill');
+
+            backBtn.style.display = state.history.length > 0 ? 'inline-block' : 'none';
+
+            if (!state.symptom) {
+                stepLabel.textContent = '1-qadam: Asosiy alomat';
+                stepPercent.textContent = '33%';
+                progressFill.style.width = '33%';
+
+                area.innerHTML = `
+                    <div class="question-title">Hozir qanday elektr muammosini ko'ryapsiz?</div>
+                    <div class="options-grid">
+                        ${symptoms.map(s => `
+                            <button type="button" class="option-btn" onclick="selectSymptom('${s.id}')">
+                                <strong>${s.title}</strong>
+                                <span>${s.desc}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            if (!state.detail) {
+                const group = followUps[state.symptom];
+                stepLabel.textContent = '2-qadam: Holatni aniqlashtirish';
+                stepPercent.textContent = '66%';
+                progressFill.style.width = '66%';
+
+                area.innerHTML = `
+                    <div class="question-title">${group.question}</div>
+                    <div class="options-grid">
+                        ${group.options.map(opt => `
+                            <button type="button" class="option-btn" onclick="selectDetail('${opt.id}')">
+                                <strong>${opt.title}</strong>
+                                <span>${opt.desc}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+                return;
+            }
+
+            stepLabel.textContent = '3-qadam: ELEKTR DETEKTIV tashxisi';
+            stepPercent.textContent = '100%';
+            progressFill.style.width = '100%';
+
+            const key = `${state.symptom}:${state.detail}`;
+            const diag = diagnoses[key];
+            const boxClass = diag.level === 'danger'
+                ? 'result-box result-danger'
+                : diag.level === 'ok'
+                ? 'result-box result-ok'
+                : 'result-box';
+
+            area.innerHTML = `
+                <div class="${boxClass}">
+                    <h3>${diag.title}</h3>
+                    <p>${diag.summary}</p>
+                </div>
+                <h4 style="margin-top: 18px; font-size: 1.05rem;">Nima qilish kerak (${state.env} uchun)?</h4>
+                <ul class="steps-list">
+                    ${diag.steps.map(step => `<li>${step}</li>`).join('')}
+                </ul>
+                ${diag.level === 'danger' ? `
+                    <a href="tel:+998771453649" class="btn" style="background:#dc2626; color:white;">
+                        🚨 ELEKTR DETEKTIV bilan bog'lanish (+998 77 145 36 49)
+                    </a>
+                ` : ''}
+            `;
+        }
+
+        function selectSymptom(id) {
+            state.history.push({ symptom: state.symptom, detail: state.detail });
+            state.symptom = id;
+            state.detail = null;
+            render();
+        }
+
+        function selectDetail(id) {
+            state.history.push({ symptom: state.symptom, detail: state.detail });
+            state.detail = id;
+            render();
+        }
+        function goBack() {
+            const prev = state.history.pop();
+            if (prev) {
+                state.symptom = prev.symptom;
+                state.detail = prev.detail;
+                render();
+            }
+        }
+
+        function resetDiag() {
+            state.history = [];
+            state.symptom = null;
+            state.detail = null;
+            render();
+        }
+    </script>
+</body>
+</html>
